@@ -1,0 +1,51 @@
+# The Core Environment Variables (CRITICAL: Do Not Expose)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+pnpm-debug.log
+package-lock.json
+
+# Next.js / React 19 App Router Environment
+.next/
+out/
+build/
+.swc/
+
+# General Python / FastAPI Constraints
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Python Virtual Environments
+venv/
+env/
+.venv/
+env.bak/
+venv.bak/
+
+# Operating System / Editor Drift
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# RAGLens Specific
+# Failsafe against manual key file leakages
+credentials.json
+supabase-service-role.json

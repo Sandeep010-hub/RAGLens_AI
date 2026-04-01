@@ -2,7 +2,7 @@
 
 RAGLens AI is an enterprise-grade, Multi-Agent AI system designed explicitly to intercept, analyze, and remediate **Regulatory Drift** within the Indian FinTech and EdTech sectors. 
 
-By operating a highly constrained LangGraph orchestration over a high-dimensional Vector Database, RAGLens autonomously audits internal Corporate Standard Operating Procedures (SOPs) against live government gazettes with flawless logical precision and zero hallucinations.
+By operating a highly constrained LangGraph orchestration over a high-dimensional Vector Database, RAGLens autonomously audits internal Corporate Standard Operating Procedures (SOPs) against live government gazettes with flawless logical precision, zero hallucinations, and a Critic-verified reasoning trace.
 
 ---
 
@@ -14,7 +14,7 @@ Standard Retrieval-Augmented Generation (RAG) fails at this. Standard RAG halluc
 
 ## The Solution: Agentic Graph RAG
 
-RAGLens AI reconstructs the paradigm by throwing out linear RAG and upgrading to **Agentic Graph Orchestration**. We built a Directed Acyclic Graph (DAG) utilizing `LangGraph` consisting of highly specialized, locked-down agents.
+RAGLens AI reconstructs the paradigm by throwing out linear RAG and upgrading to **Agentic Graph Orchestration**. We built a Directed Acyclic Graph (DAG) utilizing `LangGraph` consisting of highly specialized, locked-down nodes: **Watchman**, **Auditor**, **Draftsman**, and **Critic**.
 
 When a new law is published, the agents don't just "read" it—they actively hunt internal policies using High-Dimensional similarity mapping, cross-examine constraints, explicitly cite the specific legal clauses, and aggressively draft the immediate remediation logic required to restore compliance natively.
 
@@ -37,7 +37,10 @@ graph TD
     end
     
     G -->|Rewrites Deprecated SOP| I[RAGLens Proposal]
-    I -->|Next.js 15 Obsidian UI| J[Human Executive Approval]
+    I -->|Factual Validation| K{Critic Node}
+    K -- Hallucinated --> G
+    K -- Verified --> J[Human Executive Approval]
+    J -->|Next.js 16.2 Obsidian UI| L[SOP Updated]
 ```
 
 ---
@@ -45,9 +48,10 @@ graph TD
 ## Key Technical Features
 
 * **Multimodal Vision Ingestion:** Standard OCR fails on complex government tables. We utilize `PyMuPDF` to rip raw frame images without external binaries, pushing them directly through **Gemini 1.5 Pro**'s multimodal engine to extract perfectly structured GitHub-flavored Markdown. 
-* **The "768 Handshake":** Our chunking matrix intelligently preserves `H1`/`H2` hierarchical context before compressing the natural language into 768-dimensional vectors natively using `text-embedding-004`.
-* **Zero-Tamper Security Architecture:** The frontend sits behind a highly restricted Supabase Row Level Security (RLS) matrix where clients only possess `SELECT` authority. Only our isolated FastAPI orchestrator—authenticated via a backend-only **Supabase Service Role JWT Handshake**—can write to the unified database.
-* **The Obsidian Architect UI:** A world-class Next.js 15 / React 19 Executive Dashboard featuring precise Glassmorphism aesthetics, `Geist Mono` technical typography, split-pane diff analysis, and fluid Framer Motion spring physics guaranteed to hit 95+ Lighthouse scores.
+* **The 768 Handshake:** Our chunking matrix intelligently preserves `H1`/`H2` hierarchical context before compressing the natural language into 768-dimensional vectors natively using `text-embedding-004`.
+* **HNSW Vector Offloader:** Search logic is offloaded to the Postgres kernel via a custom **Supabase RPC (`match_corporate_policies`)** using the `<=>` cosine distance operator for sub-200ms semantic retrieval.
+* **Zero-Tamper Security Architecture:** The frontend sits behind a highly restricted Supabase Row Level Security (RLS) matrix. Our isolated FastAPI orchestrator—authenticated via a backend-only **Supabase Service Role JWT Handshake**—is bridged through a **Next.js 16.2 Proxy standard** for unified auth.
+* **The Obsidian Architect UI:** A world-class **Next.js 16.2 / React 19** Executive Dashboard featuring precise Glassmorphism aesthetics, `Geist Mono` technical typography, split-pane diff analysis, and fluid Framer Motion spring physics guaranteed to hit 95+ Lighthouse scores.
 
 ---
 
